@@ -188,7 +188,7 @@
                             </a>
                             <form action="{{ route('buku.delete', ['id' => $item->id]) }}" method="post" class="d-inline">
                                 @csrf @method('delete')
-                                <button type="submit" class="btn btn-sm btn-danger" onclick="return confirm('Hapus Buku ini Sayang?')">
+                                <button type="submit" class="btn btn-sm btn-danger" onclick="return confirm('Hapus Buku ini ?')">
                                     <i class="fas fa-trash-alt"></i> Hapus
                                 </button>
                             </form>
