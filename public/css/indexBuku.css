@@ -1,0 +1,76 @@
+body {
+    /* Background halaman tetap hijau muda */
+    background-color: #e8f5e9;
+}
+
+.container {
+    max-width: 1000px;
+}
+
+.table-responsive {
+    background: #fff;
+    padding: 20px;
+    border-radius: 10px;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.05);
+}
+
+h1 {
+    font-weight: 700;
+    color: #f06292;
+    margin-bottom: 30px;
+}
+
+/* --- STYLING TABEL PINK --- */
+.table-primary {
+    --bs-table-bg: #f06292 !important;
+    --bs-table-color: white !important;
+}
+
+.table tbody td {
+    color: #d81b60 !important;
+    /* Teks data di tabel jadi pink */
+    font-weight: 500;
+}
+
+.judul-buku {
+    color: #ad1457 !important;
+    font-weight: 700;
+}
+
+.table-hover tbody tr:hover {
+    background-color: #fce4ec;
+}
+
+/* --- STYLING FORM PINK --- */
+.card-form {
+    border: none;
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+}
+
+/* Header form (Tambah/Edit) sekarang tulisannya jadi pink jika background gelap */
+.header-form-title {
+    color: #f8bbd0 !important;
+    /* Warna pink muda agar terbaca di bg hijau gelap */
+    font-weight: 600;
+}
+
+/* Mengubah label input (Judul, Pengarang, Tahun) menjadi pink */
+.form-label-pink {
+    color: #d81b60 !important;
+    font-weight: 600;
+}
+
+.bg-dark {
+    background-color: #ec407a !important;
+    /* Header form hijau gelap */
+}
+
+.btn-primary {
+    background-color: #ec407a;
+    border-color: #ec407a;
+}
+
+.btn-primary:hover {
+    background-color: #d81b60;
+    border-color: #d81b60;
+}
