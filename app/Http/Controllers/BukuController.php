@@ -7,28 +7,33 @@ use Illuminate\Http\Request;
 
 class BukuController extends Controller
 {
-    /**
-     * Menampilkan daftar buku.
-     */
     public function index()
     {
         if(!session('is_login')){
             return redirect('/login')->with('error', 'Silakan login dulu!');
         }
-        // Menggunakan orderBy agar data terbaru muncul di atas
+        
         $buku = Buku::orderBy('id', 'desc')->get();
         return view('buku.index', compact('buku'));
     }
 
-    /**
-     * Menyimpan buku baru ke database.
-     */
     public function store(Request $request)
     {
+        // Validasi dengan pesan error dalam bahasa Indonesia
         $validated = $request->validate([
-            'judul'        => 'required|min:3', // Gunakan titik dua (:)
+            'judul'        => 'required|min:3',
             'pengarang'    => 'required|min:3',
-            'tahun_terbit' => 'required|numeric'
+            'tahun_terbit' => 'required|numeric|min:1000|max:' . date('Y')
+        ], [
+            // Pesan error kustom dalam bahasa Indonesia
+            'judul.required' => 'Judul buku wajib diisi.',
+            'judul.min' => 'Judul buku minimal harus 3 karakter.',
+            'pengarang.required' => 'Nama pengarang wajib diisi.',
+            'pengarang.min' => 'Nama pengarang minimal harus 3 karakter.',
+            'tahun_terbit.required' => 'Tahun terbit wajib diisi.',
+            'tahun_terbit.numeric' => 'Tahun terbit harus berupa angka.',
+            'tahun_terbit.min' => 'Tahun terbit tidak boleh kurang dari 1000.',
+            'tahun_terbit.max' => 'Tahun terbit tidak boleh lebih dari tahun sekarang (' . date('Y') . ').'
         ]);
 
         Buku::create($validated);
@@ -36,9 +41,6 @@ class BukuController extends Controller
         return redirect()->route('buku.index')->with('success', 'Buku berhasil ditambahkan');
     }
 
-    /**
-     * Menampilkan form edit (mengirim data buku yang dipilih ke view).
-     */
     public function edit(string $id)
     {
         $buku = Buku::orderBy('id', 'desc')->get();
@@ -47,27 +49,31 @@ class BukuController extends Controller
         return view('buku.index', compact('buku', 'bukuDetail'));
     }
 
-    /**
-     * Memperbarui data buku di database.
-     */
     public function update(Request $request, $id)
     {
+        // Validasi dengan pesan error dalam bahasa Indonesia
         $validated = $request->validate([
-            'judul'        => 'required|min:3', // Perbaikan typo min3 -> min:3
+            'judul'        => 'required|min:3',
             'pengarang'    => 'required|min:3',
-            'tahun_terbit' => 'required|numeric' // Perbaikan: sebelumnya Anda menulis 'judul' dua kali
+            'tahun_terbit' => 'required|numeric|min:1000|max:' . date('Y')
+        ], [
+            // Pesan error kustom dalam bahasa Indonesia
+            'judul.required' => 'Judul buku wajib diisi.',
+            'judul.min' => 'Judul buku minimal harus 3 karakter.',
+            'pengarang.required' => 'Nama pengarang wajib diisi.',
+            'pengarang.min' => 'Nama pengarang minimal harus 3 karakter.',
+            'tahun_terbit.required' => 'Tahun terbit wajib diisi.',
+            'tahun_terbit.numeric' => 'Tahun terbit harus berupa angka.',
+            'tahun_terbit.min' => 'Tahun terbit tidak boleh kurang dari 1000.',
+            'tahun_terbit.max' => 'Tahun terbit tidak boleh lebih dari tahun sekarang (' . date('Y') . ').'
         ]);
 
         $buku = Buku::findOrFail($id);
         $buku->update($validated);
 
-        // Perbaikan typo 'succes' menjadi 'success' agar alert di view muncul
         return redirect()->route('buku.index')->with('success', 'Buku berhasil diperbarui');
     }
 
-    /**
-     * Menghapus buku dari database.
-     */
     public function destroy(string $id)
     {
         $buku = Buku::findOrFail($id);

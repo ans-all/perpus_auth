@@ -7,7 +7,137 @@
 
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-    <link rel="stylesheet" href="{{ asset('css/indexBuku.css') }}">
+    <style>
+        :root {
+            --primary-pink: #e83e8c;
+            --light-pink: #f8d7da;
+            --dark-pink: #d63384;
+            --pink-gradient: linear-gradient(135deg, #e83e8c 0%, #ff6b9d 100%);
+        }
+        
+        body {
+            background-color: #fff5f7;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        .container {
+            background-color: white;
+            border-radius: 15px;
+            box-shadow: 0 5px 20px rgba(232, 62, 140, 0.1);
+            padding: 30px;
+            margin-top: 30px;
+            margin-bottom: 50px;
+        }
+        
+        h1 {
+            color: var(--dark-pink);
+            font-weight: bold;
+            padding-bottom: 15px;
+            border-bottom: 3px solid var(--light-pink);
+            margin-bottom: 30px;
+        }
+        
+        .table thead {
+            background: var(--pink-gradient) !important;
+            color: white;
+        }
+        
+        .table thead th {
+            border: none;
+            padding: 15px;
+        }
+        
+        .table tbody tr:hover {
+            background-color: #fff5f9;
+            transition: background-color 0.3s;
+        }
+        
+        .judul-buku {
+            color: var(--dark-pink);
+            font-weight: 500;
+        }
+        
+        .btn-primary {
+            background: var(--pink-gradient);
+            border: none;
+            padding: 10px 25px;
+            font-weight: 500;
+        }
+        
+        .btn-primary:hover {
+            background: var(--dark-pink);
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(232, 62, 140, 0.3);
+        }
+        
+        .btn-warning {
+            background-color: #ffc107;
+            border: none;
+            color: #212529;
+        }
+        
+        .btn-danger {
+            background-color: #dc3545;
+            border: none;
+        }
+        
+        .card-form {
+            border: 2px solid var(--light-pink);
+            border-radius: 12px;
+            overflow: hidden;
+        }
+        
+        .card-header {
+            background: var(--pink-gradient) !important;
+            color: white !important;
+            padding: 15px;
+        }
+        
+        .header-form-title {
+            font-weight: 600;
+            font-size: 1.2rem;
+        }
+        
+        .form-label-pink {
+            color: var(--dark-pink);
+            font-weight: 600;
+            margin-bottom: 8px;
+        }
+        
+        .form-control:focus {
+            border-color: var(--primary-pink);
+            box-shadow: 0 0 0 0.25rem rgba(232, 62, 140, 0.25);
+        }
+        
+        .alert-success {
+            background-color: #d4edda;
+            border-color: #c3e6cb;
+            color: #155724;
+        }
+        
+        .alert-danger {
+            background-color: #f8d7da;
+            border-color: #f5c6cb;
+            color: #721c24;
+        }
+        
+        .text-muted {
+            color: #e83e8c !important;
+            opacity: 0.7;
+        }
+        
+        .is-invalid {
+            border-color: #dc3545 !important;
+        }
+        
+        .invalid-feedback {
+            display: block;
+            width: 100%;
+            margin-top: 0.25rem;
+            font-size: 0.875em;
+            color: #dc3545;
+        }
+    </style>
 </head>
 <body>
 
@@ -17,6 +147,19 @@
         @if (session('success'))
         <div class="alert alert-success alert-dismissible fade show" role="alert">
             <i class="fas fa-check-circle me-2"></i> {{ session('success') }}
+            <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+        </div>
+        @endif
+
+        @if ($errors->any())
+        <div class="alert alert-danger alert-dismissible fade show" role="alert">
+            <i class="fas fa-exclamation-triangle me-2"></i> 
+            <strong>Terjadi kesalahan:</strong>
+            <ul class="mb-0 mt-2">
+                @foreach ($errors->all() as $error)
+                    <li>{{ $error }}</li>
+                @endforeach
+            </ul>
             <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
         </div>
         @endif
@@ -74,15 +217,24 @@
                     <div class="row">
                         <div class="col-md-5 mb-3">
                             <label class="form-label form-label-pink">Judul Buku</label>
-                            <input type="text" class="form-control" name="judul" value="{{ old('judul', $bukuDetail->judul ?? '') }}" required>
+                            <input type="text" class="form-control @error('judul') is-invalid @enderror" name="judul" value="{{ old('judul', $bukuDetail->judul ?? '') }}" required>
+                            @error('judul')
+                                <div class="invalid-feedback">{{ $message }}</div>
+                            @enderror
                         </div>
                         <div class="col-md-4 mb-3">
                             <label class="form-label form-label-pink">Pengarang</label>
-                            <input type="text" class="form-control" name="pengarang" value="{{ old('pengarang', $bukuDetail->pengarang ?? '') }}" required>
+                            <input type="text" class="form-control @error('pengarang') is-invalid @enderror" name="pengarang" value="{{ old('pengarang', $bukuDetail->pengarang ?? '') }}" required>
+                            @error('pengarang')
+                                <div class="invalid-feedback">{{ $message }}</div>
+                            @enderror
                         </div>
                         <div class="col-md-3 mb-3">
                             <label class="form-label form-label-pink">Tahun Terbit</label>
-                            <input type="number" class="form-control" name="tahun_terbit" value="{{ old('tahun_terbit', $bukuDetail->tahun_terbit ?? '') }}" required>
+                            <input type="number" class="form-control @error('tahun_terbit') is-invalid @enderror" name="tahun_terbit" value="{{ old('tahun_terbit', $bukuDetail->tahun_terbit ?? '') }}" required>
+                            @error('tahun_terbit')
+                                <div class="invalid-feedback">{{ $message }}</div>
+                            @enderror
                         </div>
                     </div>
 

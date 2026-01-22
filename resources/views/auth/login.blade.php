@@ -5,240 +5,319 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Login | Perpustakaan Digital</title>
-    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.0.2/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-EVSTQN3/azprG1Anm3QDgpJLIm9Nao0Yz1ztcQTwFspd3yD65VohhpuuCOmLASjC" crossorigin="anonymous">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     <style>
         :root {
-            --primary-color: #3498db;
-            --secondary-color: #f8f9fa;
-            --accent-color: #2c3e50;
-            --light-gray: #f5f7fa;
-            --medium-gray: #e9ecef;
-            --dark-gray: #6c757d;
-            --text-dark: #343a40;
-            --shadow: 0 5px 15px rgba(0, 0, 0, 0.08);
-            --shadow-hover: 0 8px 25px rgba(0, 0, 0, 0.12);
-            --transition: all 0.3s ease;
+            --primary-pink: #e83e8c;
+            --light-pink: #f8d7da;
+            --dark-pink: #d63384;
+            --pink-gradient: linear-gradient(135deg, #e83e8c 0%, #ff6b9d 100%);
+            --background-color: #fff5f7;
         }
-
+        
         * {
             margin: 0;
             padding: 0;
             box-sizing: border-box;
             font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
         }
-
+        
         body {
-            background-color: var(--light-gray);
-            color: var(--text-dark);
-            min-height: 100vh;
-            display: flex;
-            flex-direction: column;
+            background-color: var(--background-color);
+            height: 100vh;
+            overflow: hidden;
         }
-
+        
         .navbar {
-            background-color: white !important;
-            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
+            background: var(--pink-gradient) !important;
+            box-shadow: 0 2px 10px rgba(232, 62, 140, 0.2);
             padding: 0.8rem 0;
         }
-
+        
         .navbar-brand {
-            color: var(--accent-color) !important;
+            color: white !important;
             font-weight: 700;
             font-size: 1.5rem;
         }
-
+        
         .nav-link {
-            color: var(--text-dark) !important;
+            color: rgba(255, 255, 255, 0.9) !important;
             font-weight: 500;
             padding: 0.5rem 1rem !important;
             border-radius: 4px;
-            transition: var(--transition);
+            transition: all 0.3s ease;
         }
-
+        
         .nav-link:hover, .nav-link.active {
-            color: var(--primary-color) !important;
-            background-color: var(--light-gray);
+            color: white !important;
+            background-color: rgba(255, 255, 255, 0.15);
         }
-
+        
+        .navbar-toggler {
+            border-color: rgba(255, 255, 255, 0.5);
+        }
+        
+        .navbar-toggler-icon {
+            background-image: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 30 30'%3e%3cpath stroke='rgba%28255, 255, 255, 0.9%29' stroke-linecap='round' stroke-miterlimit='10' stroke-width='2' d='M4 7h22M4 15h22M4 23h22'/%3e%3c/svg%3e");
+        }
+        
         .navbar-dropdown {
             border: none;
-            box-shadow: var(--shadow);
+            box-shadow: 0 5px 15px rgba(232, 62, 140, 0.15);
             border-radius: 8px;
             padding: 0.5rem 0;
+            background-color: white;
         }
-
+        
         .navbar-dropdown .dropdown-item {
             padding: 0.7rem 1.5rem;
-            color: var(--text-dark);
-            transition: var(--transition);
+            color: var(--dark-pink);
+            transition: all 0.3s ease;
         }
-
+        
         .navbar-dropdown .dropdown-item:hover {
-            background-color: var(--light-gray);
-            color: var(--primary-color);
+            background-color: var(--light-pink);
+            color: var(--dark-pink);
         }
-
-        .login-container {
-            flex: 1;
+        
+        .login-wrapper {
+            height: calc(100vh - 70px);
             display: flex;
             align-items: center;
             justify-content: center;
-            padding: 2rem;
-            background: linear-gradient(135deg, #f5f7fa 0%, #e4e8f0 100%);
+            padding: 1.5rem;
         }
-
+        
         .login-card {
             background-color: white;
-            border-radius: 16px;
-            box-shadow: var(--shadow);
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(232, 62, 140, 0.15);
             width: 100%;
             max-width: 420px;
             padding: 2.5rem;
-            transition: var(--transition);
+            border: 2px solid var(--light-pink);
+            animation: fadeInUp 0.6s ease-out;
         }
-
-        .login-card:hover {
-            box-shadow: var(--shadow-hover);
+        
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
         }
-
+        
         .login-header {
             text-align: center;
             margin-bottom: 2rem;
         }
-
+        
         .login-header h2 {
-            color: var(--accent-color);
-            font-weight: 700;
+            color: var(--dark-pink);
+            font-weight: bold;
             font-size: 1.8rem;
             margin-bottom: 0.5rem;
+            padding-bottom: 15px;
+            border-bottom: 3px solid var(--light-pink);
         }
-
+        
         .login-header p {
-            color: var(--dark-gray);
+            color: #666;
             font-size: 0.95rem;
+            margin-top: 10px;
         }
-
+        
         .login-icon {
             display: flex;
             justify-content: center;
             margin-bottom: 1.5rem;
         }
-
+        
         .login-icon .icon-circle {
-            background-color: var(--light-gray);
+            background: var(--pink-gradient);
             width: 80px;
             height: 80px;
             border-radius: 50%;
             display: flex;
             align-items: center;
             justify-content: center;
-            border: 2px solid var(--medium-gray);
+            border: 3px solid white;
+            box-shadow: 0 4px 15px rgba(232, 62, 140, 0.3);
         }
-
+        
         .login-icon svg {
             width: 40px;
             height: 40px;
-            color: var(--primary-color);
+            color: white;
         }
-
+        
         .form-group {
             margin-bottom: 1.5rem;
         }
-
-        .form-label {
+        
+        .form-label-pink {
             display: block;
             margin-bottom: 0.5rem;
-            color: var(--accent-color);
+            color: var(--dark-pink);
             font-weight: 600;
             font-size: 0.95rem;
         }
-
+        
         .form-control {
             width: 100%;
             padding: 0.85rem 1rem;
-            border: 1.5px solid var(--medium-gray);
+            border: 1.5px solid #e0e0e0;
             border-radius: 10px;
             font-size: 1rem;
-            color: var(--text-dark);
+            color: #333;
             background-color: white;
-            transition: var(--transition);
+            transition: all 0.3s ease;
         }
-
+        
         .form-control:focus {
             outline: none;
-            border-color: var(--primary-color);
-            box-shadow: 0 0 0 3px rgba(52, 152, 219, 0.1);
+            border-color: var(--primary-pink);
+            box-shadow: 0 0 0 0.25rem rgba(232, 62, 140, 0.25);
         }
-
+        
         .form-control::placeholder {
             color: #adb5bd;
         }
-
+        
         .btn-login {
             width: 100%;
             padding: 0.9rem;
-            background-color: var(--primary-color);
+            background: var(--pink-gradient);
             color: white;
             border: none;
             border-radius: 10px;
             font-weight: 600;
             font-size: 1rem;
             cursor: pointer;
-            transition: var(--transition);
+            transition: all 0.3s ease;
             margin-top: 0.5rem;
+            box-shadow: 0 4px 12px rgba(232, 62, 140, 0.2);
         }
-
+        
         .btn-login:hover {
-            background-color: #2980b9;
+            background: var(--dark-pink);
             transform: translateY(-2px);
-            box-shadow: 0 5px 15px rgba(52, 152, 219, 0.2);
+            box-shadow: 0 6px 18px rgba(232, 62, 140, 0.3);
         }
-
+        
         .alert {
             padding: 1rem;
             border-radius: 10px;
             margin-bottom: 1.5rem;
             font-weight: 500;
+            border-left: 4px solid transparent;
+            animation: slideIn 0.3s ease-out;
         }
-
+        
+        @keyframes slideIn {
+            from {
+                opacity: 0;
+                transform: translateX(-10px);
+            }
+            to {
+                opacity: 1;
+                transform: translateX(0);
+            }
+        }
+        
         .alert-error {
-            background-color: #fee;
-            border-left: 4px solid #e74c3c;
-            color: #c0392b;
+            background-color: #f8d7da;
+            border-color: #dc3545;
+            color: #721c24;
         }
-
+        
         .alert-success {
-            background-color: #e8f6ef;
-            border-left: 4px solid #27ae60;
-            color: #219653;
+            background-color: #d4edda;
+            border-color: #c3e6cb;
+            color: #155724;
         }
-
+        
         .footer-text {
             text-align: center;
             margin-top: 1.5rem;
-            color: var(--dark-gray);
+            color: #666;
             font-size: 0.9rem;
         }
-
+        
         .footer-text a {
-            color: var(--primary-color);
+            color: var(--primary-pink);
             text-decoration: none;
             font-weight: 500;
         }
-
+        
         .footer-text a:hover {
             text-decoration: underline;
+            color: var(--dark-pink);
         }
-
-        /* Responsive */
-        @media (max-width: 576px) {
+        
+        /* Responsive untuk mobile */
+        @media (max-height: 700px) {
+            .login-wrapper {
+                padding: 1rem;
+                height: calc(100vh - 60px);
+            }
+            
             .login-card {
                 padding: 2rem 1.5rem;
+                max-height: 90vh;
+                overflow-y: auto;
             }
             
             .login-header h2 {
                 font-size: 1.5rem;
             }
+            
+            .login-icon .icon-circle {
+                width: 70px;
+                height: 70px;
+            }
+        }
+        
+        @media (max-width: 576px) {
+            .login-card {
+                padding: 2rem 1.5rem;
+                margin: 1rem;
+            }
+            
+            .login-header h2 {
+                font-size: 1.5rem;
+            }
+        }
+        
+        .is-invalid {
+            border-color: #dc3545 !important;
+        }
+        
+        .invalid-feedback {
+            display: block;
+            width: 100%;
+            margin-top: 0.25rem;
+            font-size: 0.875em;
+            color: #dc3545;
+        }
+        
+        /* Scrollbar styling untuk mobile jika konten overflow */
+        .login-card::-webkit-scrollbar {
+            width: 6px;
+        }
+        
+        .login-card::-webkit-scrollbar-track {
+            background: #f1f1f1;
+            border-radius: 10px;
+        }
+        
+        .login-card::-webkit-scrollbar-thumb {
+            background: var(--primary-pink);
+            border-radius: 10px;
         }
     </style>
 </head>
@@ -247,9 +326,7 @@
     <nav class="navbar navbar-expand-lg navbar-light">
         <div class="container">
             <a class="navbar-brand" href="/beranda">
-                <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" fill="currentColor" class="bi bi-book-half me-2" viewBox="0 0 16 16">
-                    <path d="M8.5 2.687c.654-.689 1.782-.886 3.112-.752 1.234.124 2.503.523 3.388.893v9.923c-.918-.35-2.107-.692-3.287-.81-1.094-.111-2.278-.039-3.213.492V2.687zM8 1.783C7.015.936 5.587.81 4.287.94c-1.514.153-3.042.672-3.994 1.105A.5.5 0 0 0 0 2.5v11a.5.5 0 0 0 .707.455c.882-.4 2.303-.881 3.68-1.02 1.409-.142 2.59.087 3.223.877a.5.5 0 0 0 .78 0c.633-.79 1.814-1.019 3.222-.877 1.378.139 2.8.62 3.681 1.02A.5.5 0 0 0 16 13.5v-11a.5.5 0 0 0-.293-.455c-.952-.433-2.48-.952-3.994-1.105C10.413.809 8.985.936 8 1.783z"/>
-                </svg>
+                <i class="fas fa-book-open me-2"></i>
                 Perpustakaan Digital
             </a>
             
@@ -267,23 +344,17 @@
                     </li>
                     <li class="nav-item dropdown">
                         <a class="nav-link dropdown-toggle" href="#" id="navbarDropdown" role="button" data-bs-toggle="dropdown" aria-expanded="false">
-                            Akun
+                            <i class="fas fa-user me-1"></i> Akun
                         </a>
                         <ul class="dropdown-menu navbar-dropdown" aria-labelledby="navbarDropdown">
                             @if(!session('is_login'))
                             <li><a class="dropdown-item" href="/login">
-                                <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" class="bi bi-box-arrow-in-right me-2" viewBox="0 0 16 16">
-                                    <path fill-rule="evenodd" d="M6 3.5a.5.5 0 0 1 .5-.5h8a.5.5 0 0 1 .5.5v9a.5.5 0 0 1-.5.5h-8a.5.5 0 0 1-.5-.5v-2a.5.5 0 0 0-1 0v2A1.5 1.5 0 0 0 6.5 14h8a1.5 1.5 0 0 0 1.5-1.5v-9A1.5 1.5 0 0 0 14.5 2h-8A1.5 1.5 0 0 0 5 3.5v2a.5.5 0 0 0 1 0v-2z"/>
-                                    <path fill-rule="evenodd" d="M11.854 8.354a.5.5 0 0 0 0-.708l-3-3a.5.5 0 1 0-.708.708L10.293 7.5H1.5a.5.5 0 0 0 0 1h8.793l-2.147 2.146a.5.5 0 0 0 .708.708l3-3z"/>
-                                </svg>
+                                <i class="fas fa-sign-in-alt me-2"></i>
                                 Login
                             </a></li>
                             @else
                             <li><a class="dropdown-item" href="/logout">
-                                <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" class="bi bi-box-arrow-right me-2" viewBox="0 0 16 16">
-                                    <path fill-rule="evenodd" d="M10 12.5a.5.5 0 0 1-.5.5h-8a.5.5 0 0 1-.5-.5v-9a.5.5 0 0 1 .5-.5h8a.5.5 0 0 1 .5.5v2a.5.5 0 0 0 1 0v-2A1.5 1.5 0 0 0 9.5 2h-8A1.5 1.5 0 0 0 0 3.5v9A1.5 1.5 0 0 0 1.5 14h8a1.5 1.5 0 0 0 1.5-1.5v-2a.5.5 0 0 0-1 0v2z"/>
-                                    <path fill-rule="evenodd" d="M15.854 8.354a.5.5 0 0 0 0-.708l-3-3a.5.5 0 0 0-.708.708L14.293 7.5H5.5a.5.5 0 0 0 0 1h8.793l-2.147 2.146a.5.5 0 0 0 .708.708l3-3z"/>
-                                </svg>
+                                <i class="fas fa-sign-out-alt me-2"></i>
                                 Logout
                             </a></li>
                             @endif
@@ -295,14 +366,12 @@
     </nav>
 
     <!-- Login Container -->
-    <div class="login-container">
+    <div class="login-wrapper">
         <div class="login-card">
             <div class="login-header">
                 <div class="login-icon">
                     <div class="icon-circle">
-                        <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z" />
-                        </svg>
+                        <i class="fas fa-user fa-2x"></i>
                     </div>
                 </div>
                 <h2>Masuk ke Akun</h2>
@@ -311,15 +380,30 @@
 
             {{-- Tampilkan error --}}
             @if(session('error'))
-            <div class="alert alert-error">
-                {{ session('error') }}
+            <div class="alert alert-error alert-dismissible fade show" role="alert">
+                <i class="fas fa-exclamation-circle me-2"></i> {{ session('error') }}
+                <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
             </div>
             @endif
 
             {{-- Tampilkan success --}}
             @if(session('success'))
-            <div class="alert alert-success">
-                {{ session('success') }}
+            <div class="alert alert-success alert-dismissible fade show" role="alert">
+                <i class="fas fa-check-circle me-2"></i> {{ session('success') }}
+                <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+            </div>
+            @endif
+
+            @if ($errors->any())
+            <div class="alert alert-error alert-dismissible fade show" role="alert">
+                <i class="fas fa-exclamation-triangle me-2"></i> 
+                <strong>Terjadi kesalahan:</strong>
+                <ul class="mb-0 mt-2">
+                    @foreach ($errors->all() as $error)
+                        <li>{{ $error }}</li>
+                    @endforeach
+                </ul>
+                <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
             </div>
             @endif
 
@@ -327,28 +411,35 @@
                 @csrf
 
                 <div class="form-group">
-                    <label class="form-label" for="nama">Nama Pengguna</label>
+                    <label class="form-label-pink" for="nama">Nama Pengguna</label>
                     <input type="text"
                         id="nama"
                         name="nama"
-                        class="form-control"
+                        class="form-control @error('nama') is-invalid @enderror"
                         placeholder="Masukkan nama pengguna"
                         required
-                        autofocus>
+                        autofocus
+                        value="{{ old('nama') }}">
+                    @error('nama')
+                        <div class="invalid-feedback">{{ $message }}</div>
+                    @enderror
                 </div>
 
                 <div class="form-group">
-                    <label class="form-label" for="sandi">Kata Sandi</label>
+                    <label class="form-label-pink" for="sandi">Kata Sandi</label>
                     <input type="password"
                         id="sandi"
                         name="sandi"
-                        class="form-control"
+                        class="form-control @error('sandi') is-invalid @enderror"
                         placeholder="Masukkan kata sandi"
                         required>
+                    @error('sandi')
+                        <div class="invalid-feedback">{{ $message }}</div>
+                    @enderror
                 </div>
 
                 <button type="submit" class="btn-login">
-                    Masuk ke Sistem
+                    <i class="fas fa-sign-in-alt me-2"></i> Masuk ke Sistem
                 </button>
             </form>
             
@@ -358,7 +449,7 @@
         </div>
     </div>
 
-    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.0.2/dist/js/bootstrap.bundle.min.js" integrity="sha384-MrcW6ZMFYlzcLA8Nl+NtUVF0sA7MsXsP1UyJoMp4YLEuNSfAP+JcXn/tWtIaxVXM" crossorigin="anonymous"></script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
     
     <script>
         // Efek fokus pada input
@@ -383,17 +474,36 @@
                 }
             });
             
-            // Animasi untuk kartu login
-            const loginCard = document.querySelector('.login-card');
-            loginCard.style.opacity = '0';
-            loginCard.style.transform = 'translateY(20px)';
+            // Auto-dismiss alerts setelah 5 detik
+            const alerts = document.querySelectorAll('.alert');
+            alerts.forEach(alert => {
+                setTimeout(() => {
+                    const bsAlert = new bootstrap.Alert(alert);
+                    bsAlert.close();
+                }, 5000);
+            });
             
-            setTimeout(() => {
-                loginCard.style.transition = 'opacity 0.5s ease, transform 0.5s ease';
-                loginCard.style.opacity = '1';
-                loginCard.style.transform = 'translateY(0)';
-            }, 100);
+            // Mencegah scroll pada body
+            document.body.style.overflow = 'hidden';
+            
+            // Fokus otomatis pada input username
+            const usernameInput = document.getElementById('nama');
+            if (usernameInput) {
+                setTimeout(() => {
+                    usernameInput.focus();
+                }, 400);
+            }
         });
+        
+        // Handle resize untuk menjaga tinggi tetap 100vh
+        function adjustHeight() {
+            const vh = window.innerHeight * 0.01;
+            document.documentElement.style.setProperty('--vh', `${vh}px`);
+        }
+        
+        window.addEventListener('resize', adjustHeight);
+        window.addEventListener('orientationchange', adjustHeight);
+        adjustHeight(); // Panggil sekali saat load
     </script>
 </body>
 </html>
