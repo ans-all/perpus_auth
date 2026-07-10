@@ -1,0 +1,284 @@
+:root {
+    /* Hitam pastel */
+    --primary-black: #2d2d2d;
+    --soft-black: #3d3d3d;
+    --light-black: #4a4a4a;
+    
+    /* Biru pastel */
+    --pastel-blue: #60a5fa;
+    --soft-blue: #93c5fd;
+    --very-soft-blue: #dbeafe;
+    --light-blue: #eff6ff;
+    
+    /* Kuning pastel */
+    --pastel-yellow: #fbbf24;
+    --soft-yellow: #fcd34d;
+    --very-soft-yellow: #fef3c7;
+    
+    /* Gradasi */
+    --gradient-main: linear-gradient(135deg, #2d2d2d 0%, #60a5fa 50%, #fbbf24 100%);
+    --gradient-btn: linear-gradient(135deg, #60a5fa 0%, #3b82f6 100%);
+    --gradient-header: linear-gradient(135deg, #2d2d2d 0%, #60a5fa 100%);
+    
+    /* Background */
+    --bg-body: #f8fafc;
+    --text-dark: #1e293b;
+    --text-light: #f1f5f9;
+    --white: #ffffff;
+}
+
+body {
+    background-color: var(--bg-body);
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+/* ===== KONTAINER ===== */
+.container {
+    background-color: white;
+    border-radius: 15px;
+    box-shadow: 0 5px 20px rgba(45, 45, 45, 0.1);
+    padding: 30px;
+    margin-top: 30px;
+    margin-bottom: 50px;
+    border-top: 5px solid var(--pastel-yellow);
+}
+
+/* ===== JUDUL ===== */
+h1 {
+    color: var(--primary-black);
+    font-weight: bold;
+    padding-bottom: 15px;
+    border-bottom: 3px solid var(--pastel-yellow);
+    margin-bottom: 30px;
+}
+
+h1 span {
+    color: var(--pastel-yellow);
+}
+
+/* ===== TABEL ===== */
+.table thead {
+    background: var(--gradient-header) !important;
+    color: white;
+}
+
+.table thead th {
+    border: none;
+    padding: 15px;
+    font-weight: 600;
+}
+
+.table tbody tr {
+    transition: all 0.3s ease;
+}
+
+.table tbody tr:hover {
+    background-color: var(--very-soft-yellow);
+    transition: background-color 0.3s;
+}
+
+.judul-buku {
+    color: var(--pastel-blue);
+    font-weight: 600;
+}
+
+/* ===== TOMBOL PRIMARY ===== */
+.btn-primary {
+    background: var(--gradient-btn);
+    border: none;
+    padding: 10px 25px;
+    font-weight: 600;
+    color: white;
+    transition: all 0.3s ease;
+    box-shadow: 0 4px 12px rgba(96, 165, 250, 0.3);
+}
+
+.btn-primary:hover {
+    background: #3b82f6;
+    transform: translateY(-2px);
+    box-shadow: 0 6px 18px rgba(96, 165, 250, 0.4);
+    color: white;
+}
+
+/* ===== TOMBOL WARNING (Edit) ===== */
+.btn-warning {
+    background-color: var(--pastel-yellow);
+    border: none;
+    color: var(--primary-black);
+    transition: all 0.3s ease;
+}
+
+.btn-warning:hover {
+    background-color: var(--soft-yellow);
+    transform: scale(1.05);
+    color: var(--primary-black);
+}
+
+/* ===== TOMBOL DANGER (Hapus) ===== */
+.btn-danger {
+    background-color: #ef4444;
+    border: none;
+    transition: all 0.3s ease;
+}
+
+.btn-danger:hover {
+    background-color: #dc2626;
+    transform: scale(1.05);
+}
+
+/* ===== CARD FORM ===== */
+.card-form {
+    border: 2px solid var(--very-soft-blue);
+    border-radius: 12px;
+    overflow: hidden;
+    box-shadow: 0 4px 15px rgba(45, 45, 45, 0.08);
+}
+
+.card-header {
+    background: var(--gradient-header) !important;
+    color: white !important;
+    padding: 15px 20px;
+}
+
+.header-form-title {
+    font-weight: 600;
+    font-size: 1.2rem;
+}
+
+.header-form-title span {
+    color: var(--pastel-yellow);
+}
+
+/* ===== LABEL ===== */
+.form-label-pink {
+    color: var(--primary-black);
+    font-weight: 600;
+    margin-bottom: 8px;
+}
+
+.form-label-pink span {
+    color: var(--pastel-blue);
+}
+
+/* ===== INPUT ===== */
+.form-control {
+    border: 1.5px solid #e0e0e0;
+    border-radius: 8px;
+    padding: 10px 15px;
+    transition: all 0.3s ease;
+}
+
+.form-control:focus {
+    border-color: var(--pastel-blue);
+    box-shadow: 0 0 0 0.25rem rgba(96, 165, 250, 0.25);
+}
+
+/* ===== ALERT ===== */
+.alert-success {
+    background-color: var(--very-soft-blue);
+    border-color: var(--pastel-blue);
+    color: #1e3a8a;
+    border-radius: 10px;
+    border-left: 5px solid var(--pastel-blue);
+}
+
+.alert-danger {
+    background-color: #fef2f2;
+    border-color: #ef4444;
+    color: #991b1b;
+    border-radius: 10px;
+    border-left: 5px solid #ef4444;
+}
+
+/* ===== TEXT MUTED ===== */
+.text-muted {
+    color: var(--pastel-blue) !important;
+    opacity: 0.7;
+}
+
+/* ===== VALIDASI ===== */
+.is-invalid {
+    border-color: #ef4444 !important;
+}
+
+.invalid-feedback {
+    display: block;
+    width: 100%;
+    margin-top: 0.25rem;
+    font-size: 0.875em;
+    color: #ef4444;
+}
+
+/* ===== EXTRA: TOMBOL TAMBAH ===== */
+.btn-add {
+    background: var(--gradient-main);
+    border: none;
+    color: white;
+    padding: 8px 20px;
+    border-radius: 8px;
+    font-weight: 600;
+    transition: all 0.3s ease;
+}
+
+.btn-add:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 4px 15px rgba(96, 165, 250, 0.3);
+    color: white;
+}
+
+/* ===== BADGE/STATUS ===== */
+.badge-pastel-blue {
+    background-color: var(--very-soft-blue);
+    color: var(--pastel-blue);
+    padding: 5px 12px;
+    border-radius: 20px;
+    font-weight: 500;
+}
+
+.badge-pastel-yellow {
+    background-color: var(--very-soft-yellow);
+    color: var(--primary-black);
+    padding: 5px 12px;
+    border-radius: 20px;
+    font-weight: 500;
+}
+
+/* ===== PAGINATION ===== */
+.pagination .page-link {
+    color: var(--pastel-blue);
+    border: 1px solid #e0e0e0;
+    transition: all 0.3s ease;
+}
+
+.pagination .page-link:hover {
+    background-color: var(--very-soft-blue);
+    color: var(--pastel-blue);
+}
+
+.pagination .page-item.active .page-link {
+    background-color: var(--pastel-blue);
+    border-color: var(--pastel-blue);
+    color: white;
+}
+
+/* ===== RESPONSIVE TABEL ===== */
+@media (max-width: 768px) {
+    .table {
+        font-size: 14px;
+    }
+    
+    .btn-sm {
+        padding: 5px 10px;
+        font-size: 12px;
+    }
+}
+
+@media (max-width: 576px) {
+    .container {
+        padding: 15px;
+    }
+    
+    .table-responsive {
+        border-radius: 8px;
+    }
+}
